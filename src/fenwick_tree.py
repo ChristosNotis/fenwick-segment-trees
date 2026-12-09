@@ -26,3 +26,9 @@ class FenwickTree:
             i -= i & -i
 
         return total
+
+    def range_sum(self, l: int, r: int) -> int:
+        if not 1 <= l <= r <= self.size:
+            raise IndexError("Invalid range")
+
+        return self.prefix_sum(r) - self.prefix_sum(l - 1)
