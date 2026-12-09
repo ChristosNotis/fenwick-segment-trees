@@ -14,6 +14,13 @@ from src.fenwick_tree import FenwickTree
 from src.segment_tree import SegmentTree
 from src.naive import NaiveArray
 
+from pathlib import Path
+
+from experiments.result_exporter import (
+    BenchmarkMetadata,
+    export_results
+)
+
 from experiments.dataset_generator import generate_dataset
 from experiments.workload_generator import (
     Query,
@@ -239,23 +246,40 @@ def main() -> None:
     parser.add_argument("--queries", type=int, default=10_000)
     parser.add_argument("--updates", type=int, default=10_000)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--output", type=Path, default=None, help="Optional destination path for the results CSV.")
 
     args = parser.parse_args()
 
-    # Generate the initial dataset and workload before
-    # starting any performance measurements.
+    # Keep experiment configuration in one place so the
+    # exported metadata matches the actual generated inputs.
+    metadata = BenchmarkMetadata(
+        dataset_size=args.size,
+        dataset_seed=args.seed,
+        workload_seed=args.seed + 1,
+        max_range_length=args.size
+    )
+
     values = generate_dataset(
-        size=args.size,
-        seed=args.seed
+        size=metadata.dataset_size,
+        distribution=metadata.distribution,
+        min_value=metadata.min_value,
+        max_value=metadata.max_value,
+        seed=metadata.dataset_seed
     )
 
     workload = generate_workload(
         values=values,
         num_queries=args.queries,
         num_updates=args.updates,
-        seed=args.seed + 1,
-        mixed=False
+        min_value=metadata.min_value,
+        max_value=metadata.max_value,
+        min_range_length=metadata.min_range_length,
+        max_range_length=metadata.max_range_length,
+        seed=metadata.workload_seed,
+        mixed=metadata.mixed
     )
+
+    
 
     results = run_benchmark(values, workload)
 
@@ -287,6 +311,16 @@ def main() -> None:
 
     print("-" * 65)
     print("Correctness verification: PASSED")
+
+# Export only after benchmarking and correctness verification
+    # have completed, keeping file I/O outside the timed sections.
+    output_path = export_results(
+        results,
+        metadata,
+        args.output
+    )
+
+    print(f"Results saved to: {output_path}")
 
 
 # Importing this module must not execute a benchmark.
