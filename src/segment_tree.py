@@ -39,9 +39,9 @@ class SegmentTree:
         values: list[int]
     ) -> None:
 
-        # A leaf covers one position. Convert it to a zero-based index in values.
+        # A leaf covers one position.
         if left == right:
-            self.tree[node] = values[left - 1]
+            self.tree[node] = values[left - 1]  # List indices start at 0.
             return
 
         # Split the interval into [left, mid] and [mid + 1, right].
@@ -71,6 +71,7 @@ class SegmentTree:
         l: int,
         r: int
     ) -> int:
+        """Return the result over the part of [left, right] that overlaps [l, r]."""
 
         # A fully covered node already holds the result for its whole interval.
         if l <= left and right <= r:
@@ -103,6 +104,7 @@ class SegmentTree:
         return self._combine(left_result, right_result)
 
     def update(self, i: int, val: int) -> None:
+        """Replace the value at position i with val."""
         if not 1 <= i <= self.size:
             raise IndexError("Index out of bounds")
 
@@ -117,15 +119,15 @@ class SegmentTree:
         val: int
     ) -> None:
 
-        # Base case: update the leaf node
+        # The leaf stores the value for the single position being updated.
         if left == right:
             self.tree[node] = val
             return
 
         mid = (left + right) // 2
 
-        # Traverse the subtree containing index i
-        if i <= mid:
+        # Only the child containing position i needs to be updated.
+        if i <= mid:  # The midpoint belongs to the left interval.
             self._update(
                 2 * node, left, mid, i, val
             )
@@ -134,7 +136,7 @@ class SegmentTree:
                 2 * node + 1, mid + 1, right, i, val
             )
 
-        # Recalculate the current node
+        # On the way back to the root, recompute each ancestor from both children.
         self.tree[node] = self._combine(
             self.tree[2 * node],
             self.tree[2 * node + 1]

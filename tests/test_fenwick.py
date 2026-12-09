@@ -7,7 +7,7 @@ def test_initialization():
     fenwick = FenwickTree(5)
 
     assert fenwick.size == 5
-    assert fenwick.tree == [0, 0, 0, 0, 0, 0]
+    assert fenwick.tree == [0, 0, 0, 0, 0, 0]  # Five values plus index 0.
 
 def test_update():
     fenwick = FenwickTree(8)
@@ -27,7 +27,7 @@ def test_multiple_updates():
     fenwick.update(4, 7)
     fenwick.update(5, 9)
 
-    assert fenwick.tree == [0, 1, 4, 5, 16, 9]
+    assert fenwick.tree == [0, 1, 4, 5, 16, 9]  # tree[4] stores 1 + 3 + 5 + 7.
 
 
 def test_negative_update():
@@ -68,7 +68,7 @@ def test_prefix_sum_zero():
 
     fenwick.update(1, 10)
 
-    assert fenwick.prefix_sum(0) == 0
+    assert fenwick.prefix_sum(0) == 0  # The prefix stays empty after an update.
 
 def test_range_sum():
     fenwick = FenwickTree(5)
@@ -118,16 +118,14 @@ def test_randomized_operations():
             i = rng.randint(1, size)
             delta = rng.randint(-50, 50)
 
-            # Fenwick position i corresponds to Python list index i - 1.
-            arr[i - 1] += delta
+            arr[i - 1] += delta  # Tree position i is at list index i - 1.
             fenwick.update(i, delta)
 
         else:
             l = rng.randint(1, size)
             r = rng.randint(l, size)
 
-            # The exclusive slice stop r includes Fenwick position r at index r - 1.
-            expected = sum(arr[l - 1:r])
+            expected = sum(arr[l - 1:r])  # Tree position r is at list index r - 1.
             actual = fenwick.range_sum(l, r)
 
             assert actual == expected

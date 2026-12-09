@@ -5,6 +5,10 @@ class FenwickTree:
 
     Uses 1-based indexing.
 
+    The expression i & -i isolates the lowest set bit of i, called lowbit.
+    Each tree[i] sums a block of that length ending at i. For example,
+    the lowbit of 12 is 4, so tree[12] sums positions 9 through 12.
+
     Space complexity: O(n).
     """
 
@@ -18,7 +22,7 @@ class FenwickTree:
             raise ValueError("Size must be positive")
 
         self.size = size
-        self.tree = [0] * (size + 1)
+        self.tree = [0] * (size + 1)  # Index 0 is unused.
 
     def update(self, i: int, delta: int) -> None:
         """
@@ -31,7 +35,7 @@ class FenwickTree:
 
         while i <= self.size:
             self.tree[i] += delta
-            i += i & -i
+            i += i & -i  # Jump to the next block containing the updated position.
 
     def prefix_sum(self, i: int) -> int:
         """
@@ -48,7 +52,7 @@ class FenwickTree:
 
         while i > 0:
             total += self.tree[i]
-            i -= i & -i
+            i -= i & -i  # Move to the position just before the block we counted.
 
         return total
 
@@ -62,4 +66,5 @@ class FenwickTree:
         if not 1 <= l <= r <= self.size:
             raise IndexError("Invalid range")
 
+        # Subtract the prefix ending just before l to isolate the requested range.
         return self.prefix_sum(r) - self.prefix_sum(l - 1)
