@@ -1,4 +1,6 @@
 from src.fenwick_tree import FenwickTree
+import random
+import pytest
 
 
 def test_initialization():
@@ -12,6 +14,7 @@ def test_update():
 
     fenwick.update(3, 5)
 
+    # Position 3 belongs to the blocks ending at 3, 4, and 8.
     assert fenwick.tree == [0, 0, 0, 5, 5, 0, 0, 0, 5]
 
 
@@ -97,3 +100,87 @@ def test_range_sum_after_update():
 
     assert fenwick.range_sum(2, 4) == 20
     assert fenwick.range_sum(1, 5) == 30
+def test_randomized_operations():
+    # A fixed seed makes the same sequence of operations reproducible.
+    rng = random.Random(42)
+    size = 100
+
+    arr = [rng.randint(-100, 100) for _ in range(size)]
+    fenwick = FenwickTree(size)
+
+    # Use the plain list as a reference and give both structures the same values.
+    for i, value in enumerate(arr, start=1):
+        fenwick.update(i, value)
+
+    for _ in range(1000):
+
+        if rng.random() < 0.5:
+            i = rng.randint(1, size)
+            delta = rng.randint(-50, 50)
+
+            # Fenwick position i corresponds to Python list index i - 1.
+            arr[i - 1] += delta
+            fenwick.update(i, delta)
+
+        else:
+            l = rng.randint(1, size)
+            r = rng.randint(l, size)
+
+            # The exclusive slice stop r includes Fenwick position r at index r - 1.
+            expected = sum(arr[l - 1:r])
+            actual = fenwick.range_sum(l, r)
+
+            assert actual == expected
+
+def test_single_element_tree():
+    fenwick = FenwickTree(1)
+
+    fenwick.update(1, 10)
+
+    assert fenwick.prefix_sum(1) == 10
+    assert fenwick.range_sum(1, 1) == 10
+
+    fenwick.update(1, -10)
+
+    assert fenwick.range_sum(1, 1) == 0
+
+
+def test_invalid_size():
+    with pytest.raises(ValueError):
+        FenwickTree(0)
+
+    with pytest.raises(ValueError):
+        FenwickTree(-5)
+
+
+def test_invalid_update():
+    fenwick = FenwickTree(5)
+
+    with pytest.raises(IndexError):
+        fenwick.update(0, 10)
+
+    with pytest.raises(IndexError):
+        fenwick.update(6, 10)
+
+
+def test_invalid_prefix_sum():
+    fenwick = FenwickTree(5)
+
+    with pytest.raises(IndexError):
+        fenwick.prefix_sum(-1)
+
+    with pytest.raises(IndexError):
+        fenwick.prefix_sum(6)
+
+
+def test_invalid_range():
+    fenwick = FenwickTree(5)
+
+    with pytest.raises(IndexError):
+        fenwick.range_sum(0, 3)
+
+    with pytest.raises(IndexError):
+        fenwick.range_sum(2, 6)
+
+    with pytest.raises(IndexError):
+        fenwick.range_sum(4, 2)
