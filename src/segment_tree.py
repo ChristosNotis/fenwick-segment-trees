@@ -1,12 +1,22 @@
 class SegmentTree:
-    """Store sums or minima over 1-based intervals with inclusive endpoints.
+    """
+    Segment tree supporting range sums, range minima, and point updates.
 
-    Each node stores the result for its whole interval. The root at index 1
-    covers all positions. For a node at index i, its children are at 2 * i
-    and 2 * i + 1 and cover the left and right halves of its interval.
+    Each node stores the sum or minimum over its 1-based, inclusive
+    interval. The root at index 1 covers all positions. An internal node
+    at index i has children at 2 * i and 2 * i + 1.
+
+    Space complexity: O(n), where n is the number of input values.
     """
 
     def __init__(self, values: list[int], operation: str = "sum"):
+        """
+        Initialize the tree from a nonempty list of values.
+
+        Use "sum" (the default) for range sums or "min" for range minima.
+
+        Time complexity: O(n).
+        """
         if operation not in ("sum", "min"):
             raise ValueError("Unsupported operation")
 
@@ -14,7 +24,13 @@ class SegmentTree:
         self.build(values)
 
     def build(self, values: list[int]) -> None:
-        """Rebuild the tree from values using the current operation."""
+        """
+        Rebuild the tree from a nonempty list using the current operation.
+
+        Time complexity: O(n).
+        Auxiliary space complexity: O(log n) for the recursion stack.
+        The new tree uses O(n) storage.
+        """
         if not values:
             raise ValueError("Values must not be empty")
 
@@ -57,7 +73,12 @@ class SegmentTree:
         )
 
     def query(self, l: int, r: int) -> int:
-        """Return the sum or minimum from position l through position r."""
+        """
+        Return the sum or minimum of the inclusive range [l, r].
+
+        Time complexity: O(log n) in the worst case.
+        Auxiliary space complexity: O(log n) for the recursion stack.
+        """
         if not 1 <= l <= r <= self.size:
             raise IndexError("Invalid range")
 
@@ -104,7 +125,12 @@ class SegmentTree:
         return self._combine(left_result, right_result)
 
     def update(self, i: int, val: int) -> None:
-        """Replace the value at position i with val."""
+        """
+        Replace the element at position i with val.
+
+        Time complexity: O(log n).
+        Auxiliary space complexity: O(log n) for the recursion stack.
+        """
         if not 1 <= i <= self.size:
             raise IndexError("Index out of bounds")
 
