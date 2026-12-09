@@ -1,0 +1,16 @@
+class FenwickTree:
+
+    def __init__(self, size: int):
+        if size <= 0:
+            raise ValueError("Size must be positive")
+
+        self.size = size
+        self.tree = [0] * (size + 1)
+
+    def update(self, i: int, delta: int) -> None:
+        if not 1 <= i <= self.size:
+            raise IndexError("Index out of bounds")
+
+        while i <= self.size:
+            self.tree[i] += delta
+            i += i & -i
