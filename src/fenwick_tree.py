@@ -24,6 +24,63 @@ class FenwickTree:
         self.size = size
         self.tree = [0] * (size + 1)  # Index 0 is unused.
 
+    @classmethod
+    def from_values(
+        cls,
+        values: list[int]
+    ) -> "FenwickTree":
+        """
+        Construct a Fenwick Tree from an existing list
+        of values in linear time.
+
+        Instead of performing an independent point update
+        for each element, propagate accumulated block sums
+        directly to their parent positions.
+
+        Uses 1-based indexing internally and preserves
+        the original input list.
+
+        Parameters:
+            values: A nonempty list of integer values.
+
+        Returns:
+            A fully initialized FenwickTree instance.
+
+        Raises:
+            ValueError: If the input list is empty.
+
+        Time complexity: O(n).
+        Space complexity: O(n).
+        Auxiliary space complexity: O(1), excluding
+            the storage required by the returned tree.
+        """
+        if not values:
+            raise ValueError("Values must not be empty")
+
+        # Initialize an empty tree using the existing constructor.
+        fenwick = cls(len(values))
+
+        # Process positions in ascending order so that every
+        # node receives its preceding block contributions
+        # before propagating its accumulated sum.
+        for i, value in enumerate(values, start=1):
+
+            # Add the original value without overwriting
+            # contributions received from earlier positions.
+            fenwick.tree[i] += value
+
+            # Find the next node responsible for a larger
+            # interval containing the current block.
+            parent = i + (i & -i)
+
+            # Propagate the complete block sum only when
+            # the parent is inside the allocated tree.
+            if parent <= fenwick.size:
+                fenwick.tree[parent] += fenwick.tree[i]
+
+        return fenwick
+
+
     def update(self, i: int, delta: int) -> None:
         """
         Add delta to the element at position i.
