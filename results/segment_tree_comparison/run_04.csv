@@ -1,0 +1,3 @@
+dataset_size,dataset_seed,workload_seed,max_range_length,distribution,min_value,max_value,min_range_length,mixed,structure,build_ns,query_ns,update_ns,num_queries,num_updates,query_checksum,final_sum,timestamp_utc,python_version,python_implementation,platform,processor,architecture
+100000,42,43,100000,uniform,-1000,1000,1,False,Recursive,199108100,357595300,297906300,10000,10000,159116761,212555,2026-12-11T07:56:43.656326+00:00,3.14.10,CPython,Windows-11-10.0.26300-SP0,"AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",AMD64
+100000,42,43,100000,uniform,-1000,1000,1,False,Iterative,119495900,177089700,150568700,10000,10000,159116761,212555,2026-12-11T07:56:43.656326+00:00,3.14.10,CPython,Windows-11-10.0.26300-SP0,"AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",AMD64
