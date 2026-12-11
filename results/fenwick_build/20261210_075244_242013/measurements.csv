@@ -1,0 +1,5 @@
+size,seed,repetition,first_method,original_ns,optimized_ns,timestamp_utc,distribution,min_value,max_value,python_version,python_implementation,platform,processor
+100,42,1,original,100900,44000,2026-12-10T07:52:44.243128+00:00,uniform,-1000,1000,3.14.10,CPython,Windows-11-10.0.26300-SP0,"AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD"
+100,42,2,optimized,99500,46300,2026-12-10T07:52:44.243128+00:00,uniform,-1000,1000,3.14.10,CPython,Windows-11-10.0.26300-SP0,"AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD"
+1000,42,1,original,1850700,522000,2026-12-10T07:52:44.243128+00:00,uniform,-1000,1000,3.14.10,CPython,Windows-11-10.0.26300-SP0,"AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD"
+1000,42,2,optimized,1513600,709100,2026-12-10T07:52:44.243128+00:00,uniform,-1000,1000,3.14.10,CPython,Windows-11-10.0.26300-SP0,"AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD"
