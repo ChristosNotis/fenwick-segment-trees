@@ -1,0 +1,48 @@
+
+name: Python CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Correctness Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - name: Display Python version
+        run: python --version
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run mixed workload smoke test
+        run: >
+          python -m experiments.workload_benchmark
+          --size 1000
+          --operations 100
+          --repetitions 1
+          --output-dir results/ci_workload_smoke
+          --no-plots
