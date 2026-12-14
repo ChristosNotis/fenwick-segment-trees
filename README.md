@@ -19,6 +19,7 @@ The project includes a naive array baseline, optimized tree implementations, rep
 - [Archived results](#archived-results)
 - [Interactive dashboard](#interactive-dashboard)
 - [Measurement notes](#measurement-notes)
+- [Technical report](#technical-report)
 
 ## Implementations
 
@@ -58,6 +59,8 @@ fenwick-segment-trees/
 │   └── workload_benchmark.py
 ├── tests/                        # Automated test suite
 ├── results/                      # Raw measurements and generated plots
+├── report/                       # Academic technical report
+│   └── technical_report.pdf      # Final report (Greek)
 ├── app.py                        # Streamlit dashboard
 ├── requirements.txt              # Core experiment and test dependencies
 ├── requirements-dashboard.txt    # Core + dashboard dependencies
@@ -264,4 +267,12 @@ Live runs use the same mixed-workload benchmark functions as the command-line ex
 - Memory profiling uses `tracemalloc` after the input dataset has been allocated. It measures additional traced Python allocations during construction, not process RSS or total application memory. Slot counts are reported independently of bytes.
 - The archived measurements were collected on Windows using CPython 3.14.10; hardware and environment metadata are stored in the CSV files. Timing and allocation values vary across systems. CI verifies correctness rather than enforcing performance thresholds.
 
-The technical report is a separate academic deliverable; this README documents the software and its reproducible execution.
+## Technical report
+
+The final academic report for Assignment 17 is available here:
+
+**[Technical Report (PDF)](report/technical_report.pdf)** — *Δέντρα Fenwick και Δέντρα Τμημάτων*.
+
+The report is written in Greek and documents the theory, methodology, experimental results, and conclusions. It is authored by Ντένις Λέσι and Χρήστος Νότης.
+
+This README documents the software and the steps for reproducing its experiments.
